@@ -1,0 +1,24 @@
+- name: Configure RHEL 10 dnf to always check the GPG signature of software packages originating from external software repositories before installation.
+  ansible.builtin.blockinfile:
+    path: /etc/dnf/dnf.conf
+    append_newline: true
+    prepend_newline: true
+    block: |
+      gpgcheck=1
+
+- name: Configure RHEL 10 dnf to always check the GPG signature of local software packages before installation.
+  ansible.builtin.blockinfile:
+    path: /etc/dnf/dnf.conf
+    append_newline: true
+    prepend_newline: true
+    block: |
+      localpkg_gpgcheck=1
+
+- name: Configure RHEL 10 software repositories defined in "/etc/yum.repos.d/" to have "gpgcheck" enabled
+  ansible.builtin.blockinfile:
+    path: /etc/dnf/dnf.conf
+    append_newline: true
+    prepend_newline: true
+    block: |
+      gpgcheck=1
+
