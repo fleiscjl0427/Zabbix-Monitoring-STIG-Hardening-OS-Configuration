@@ -1,0 +1,45 @@
+#Assign permissions to STIG recommended files & directories 
+ 
+- name: Configure RHEL 10 audit logs to have a mode of "0600".
+  ansible.builtin.file: 
+   path: /var/log/*
+   owner: root
+   group: root
+   mode: '0600'
+   state: file
+
+
+- name: Configure RHEL 10 so that the mode of interactive user's home directories is set to "0750"
+  ansible.builtin.file:
+   path: /home/*
+   mode: '0750'
+   state: directory
+
+
+- name: Configure RHEL 10 to define default permissions for all authenticated users using the bash shell.
+   ansible.builtin.blockinfile:
+    path: /etc/bashrc
+    append_newline: true
+    prepend_newline: true
+    block: |
+      umask 077
+
+
+- name: Configure RHEL 10 to define default permissions for all authenticated users in such a way that the user can read and modify only their own files.
+   ansible.builtin.blockinfile:
+    path: /etc/login.defs
+    append_newline: true
+    prepend_newline: true
+    block: |
+      umask 077
+
+
+
+- name: Configure RHEL 10 to define default permissions for all authenticated users in such a way that the user can read and modify only their own files.
+  ansible.builtin.blockinfile:
+    path: /etc/profile
+    append_newline: true
+    prepend_newline: true
+    block: |
+      umask 077
+

@@ -1,0 +1,22 @@
+---
+
+- hosts: zabbix_hosts
+  become: true
+  pre_tasks:
+
+
+#  - name: Register server with Red Hat Subscription
+ #   community.general.redhat_subscription:
+  #    state: present
+   #   username: fleiscjl
+    #  password: zyzwin-totmov-4qawCe
+
+ # - name: Update all packages to the latest version
+  #  ansible.builtin.dnf:
+   #   name: "*"
+    #  state: latest 
+    #when: ansible_facts['os_family'] == "RedHat"
+  
+  roles:
+
+    - packages  
