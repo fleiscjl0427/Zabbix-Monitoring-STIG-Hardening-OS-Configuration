@@ -1,0 +1,37 @@
+
+##Prerequisites before agent configuration on zabbix clients
+- name: Install ansible-core package
+  dnf:
+    name: ansible-core
+    state: latest
+
+#- name: Install utils & possix collection 
+  #ansible.builtin.shell: 
+ #   cmd:
+#      ansible-galaxy install ansible.utils ansible.posix
+
+- name: Install zabbix collection
+  ansible.builtin.shell:
+    cmd:
+      ansible-galaxy collection install zabbix.zabbix
+
+- name: Configure zabbix hostgroup for base-vms 
+  zabbix.zabbix.zabbix_hostgroup:
+    state: present 
+    hostgroups:
+      -  linux-vm-hg 
+
+- name: Configure zabbix host for base vm
+  zabbix.zabbix.zabbix_host:
+     state: present 
+     host: "{{ inventory_hostname }}"
+     hostgroups: 
+       - linux-vm-hg 
+     interfaces:
+       - type: agent 
+         main: 1
+         useip: 1
+         ip: "{{ inventory_hostname }}" 
+     
+        
+

@@ -12,9 +12,9 @@
     - unbound 			
 
 - name: Install required STIG packages
-  ansible.builtin.dnf
+  ansible.builtin.dnf:
     name: "{{ item }}"
-    state present
+    state: present
   loop:
     - nss-tools
     - subscription-manager
