@@ -1,0 +1,21 @@
+- name: RHEL 10 must not allow blank or null passwords.
+  ansible.builtin.shell:
+    cmd: authselect enable-feature without-nullok
+  
+- name: Make sure group wheel is not in the sudoers configuration
+  ansible.builtin.lineinfile:
+    path: /etc/pam.d/password-auth
+    state: absent
+    regexp: '^nullok'
+
+- name: Make sure group wheel is not in the sudoers configuration
+  ansible.builtin.lineinfile:
+    path: /etc/pam.d/su
+    line: auth    required    pam_wheel.so use_uid
+    create: yes 
+
+- name: Configure RHEL 10 to require users to supply a password for privilege escalation.
+  ansible.builtin.lineinfile:
+    path: /etc/pam.d/sudo
+    state: absent
+    regexp: 'pam_succeed_if'

@@ -1,0 +1,25 @@
+- name: Configure RHEL 10 BIND to use the systemwide cryptographic policy.
+  ansible.builtin.lineinfile:
+    path: /etc/httpd/conf/httpd.conf
+    regexp: '^options '
+    insertafter: '^#options '
+    line: include "/etc/crypto-policies/back-ends/bind.config
+
+- name:  Configure openssl policies   
+  ansible.builtin.lineinfile:
+    path: /etc/pki/tls/openssl.cnf
+    line: .include = /etc/crypto-policies/back-ends/opensslcnf.config
+    create: yes
+
+
+- name: Update crypto-policies tool
+  ansible.builtin.shell:
+    cmd:
+      update-crypto-policies 
+
+
+- name: Configure post-quantum encyrption algorithm system-wide
+  ansible.builtin.shell: 
+    cmd:
+      update-crypto-policies --set DEFAULT:PQ
+
