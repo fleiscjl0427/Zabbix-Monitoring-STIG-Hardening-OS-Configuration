@@ -10,7 +10,7 @@
     - vsftpd 
     - gssproxy 
     - unbound 			
-
+    - mod_ssl
 - name: Install required STIG packages
   ansible.builtin.dnf:
     name: "{{ item }}"
